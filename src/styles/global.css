@@ -1,0 +1,215 @@
+/**
+ * Estilos globales — reset, scrollbar, keyframes.
+ *
+ * Solo va aquí lo que no puede expresarse como style object en React:
+ * pseudo-elementos, pseudo-clases y @keyframes. Todo lo demás vive en
+ * `tokens.ts` y se aplica inline, igual que en el prototipo.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0c0a1e;
+  color: #f4efe0;
+  font-family: 'Jost', system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+}
+
+input::placeholder {
+  color: rgba(244, 239, 224, 0.35);
+}
+
+/* Los pickers nativos de fecha/hora vienen en azul de sistema; los teñimos de dorado. */
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(1) saturate(3) hue-rotate(5deg);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/*
+ * Foco visible. El prototipo no tenía ninguno — es parte de la deuda de
+ * accesibilidad que este port sí resuelve. Solo :focus-visible, para no
+ * mostrar anillo al hacer clic con el ratón.
+ */
+:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.85);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/*
+ * Ajustes de móvil.
+ *
+ * El resto del proyecto usa `clamp()` y `flex-wrap`, así que solo hace falta
+ * corregir aquí lo que no puede resolverse de forma fluida: el badge de
+ * «Hoy», que está posicionado en absoluto, y los paddings de página.
+ */
+@media (max-width: 640px) {
+  .leu-today {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    text-align: center !important;
+    margin-bottom: 26px;
+  }
+  .leu-today .leu-today-row {
+    justify-content: center !important;
+  }
+  .leu-eyebrow {
+    letter-spacing: 0.22em !important;
+    font-size: 11px !important;
+  }
+  .leu-welcome {
+    padding: 30px 18px 40px !important;
+    justify-content: flex-start !important;
+  }
+  .leu-nav-brand {
+    font-size: 16px !important;
+  }
+  .leu-page {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+}
+
+/*
+ * Solo para lectores de pantalla. Se usa en las regiones vivas del
+ * autocompletado y para dar contexto a botones que visualmente ya se
+ * entienden por su posición. `clip-path` en vez de `display:none` porque
+ * lo oculto con display no lo anuncia ningún lector.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes driftRev {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes auroraA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(2vw, -1.6vh) scale(1.12);
+  }
+}
+
+@keyframes auroraB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate(-2.4vw, 1.6vh) scale(1);
+  }
+}
+
+/*
+ * Respeto a prefers-reduced-motion. El fondo tiene tres blobs animados,
+ * estrellas parpadeando y dos SVG rotando en bucle infinito: para quien
+ * sufre mareo vestibular esto es hostil. Se congela todo el movimiento
+ * ambiental sin tocar la legibilidad — el gradiente del título sigue ahí,
+ * simplemente deja de desplazarse.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

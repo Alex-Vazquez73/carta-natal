@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!--
+    Favicon: la estrella de cuatro puntas del centro de la rueda, sobre el
+    violeta profundo del fondo. SVG en vez de PNG porque escala a cualquier
+    densidad de pantalla y pesa menos de 1 KB.
+  -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="18%" r="90%">
+      <stop offset="0%" stop-color="#2a1f57" />
+      <stop offset="55%" stop-color="#171132" />
+      <stop offset="100%" stop-color="#0c0a1e" />
+    </radialGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf3d6" />
+      <stop offset="55%" stop-color="#f2d98a" />
+      <stop offset="100%" stop-color="#d4af37" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#bg)" />
+
+  <!-- Anillo exterior, eco de la rueda natal. -->
+  <circle cx="32" cy="32" r="23" fill="none" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.2" />
+  <circle cx="32" cy="32" r="16" fill="none" stroke="#d4af37" stroke-opacity="0.2" stroke-width="1" />
+
+  <!-- Estrella de cuatro puntas: el ✦ que marca el centro de la carta. -->
+  <path
+    d="M32 12 L35.4 28.6 L52 32 L35.4 35.4 L32 52 L28.6 35.4 L12 32 L28.6 28.6 Z"
+    fill="url(#star)"
+  />
+</svg>

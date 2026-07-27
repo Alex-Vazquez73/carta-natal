@@ -1,0 +1,91 @@
+# Despliegue automático a GitHub Pages.
+#
+# Se dispara con cada push a `main`. Si los tests o la comprobación de tipos
+# fallan, NO se publica: es preferible dejar en línea la versión anterior que
+# sustituirla por una rota.
+#
+# Requiere activarlo una vez en el repositorio:
+#   Settings → Pages → Source: "GitHub Actions"
+
+name: Desplegar a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permite lanzarlo a mano desde la pestaña Actions.
+  workflow_dispatch:
+
+# Permisos mínimos para publicar en Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si se empujan dos commits seguidos, se cancela el despliegue anterior:
+# solo tiene sentido publicar el último.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Tipos y tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # `npm ci` en vez de `npm install`: instala exactamente las versiones
+      # del package-lock, sin resolver rangos. Reproducible.
+      - run: npm ci
+
+      - name: Comprobar tipos
+        run: npm run typecheck
+
+      - name: Ejecutar tests
+        run: npm test
+
+  desplegar:
+    name: Compilar y publicar
+    needs: verificar
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Va ANTES de compilar: expone la URL real de Pages, que el build
+      # necesita para componer la dirección absoluta de la imagen de vista
+      # previa. Los rastreadores de WhatsApp y Twitter no resuelven rutas
+      # relativas en `og:image`.
+      - name: Obtener la URL de Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Compilar
+        run: npm run build
+        env:
+          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}/
+
+      - name: Subir el resultado del build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0a1e" />
+
+    <title>La energía del Universo — Carta natal</title>
+    <meta
+      name="description"
+      content="Calcula tu carta natal completa: planetas, signos, casas Placidus, aspectos y sinastría. Todo el cálculo ocurre en tu navegador; tus datos no salen de tu dispositivo."
+    />
+
+    <!--
+      Rutas relativas a propósito. En GitHub Pages la app vive bajo
+      /nombre-del-repo/, no en la raíz del dominio: con rutas absolutas
+      ningún recurso cargaría. Es también el motivo de `base: './'` en
+      vite.config.ts.
+    -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+
+    <!-- Vista previa al compartir en WhatsApp, Telegram, LinkedIn… -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="La energía del Universo — Carta natal" />
+    <meta
+      property="og:description"
+      content="Naciste bajo un cielo que no se repetirá jamás. Aquí aprendes a leerlo."
+    />
+    <meta property="og:image" content="%VITE_SITE_URL%og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_ES" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="La energía del Universo — Carta natal" />
+    <meta
+      name="twitter:description"
+      content="Naciste bajo un cielo que no se repetirá jamás. Aquí aprendes a leerlo."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%og-image.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!--
+      La app es cliente puro: sin JavaScript no hay nada que mostrar. Decirlo
+      es mejor que dejar una página en blanco sin explicación.
+    -->
+    <noscript>
+      <div
+        style="
+          max-width: 460px;
+          margin: 18vh auto;
+          padding: 28px;
+          font-family: system-ui, sans-serif;
+          color: #f4e9c8;
+          text-align: center;
+          border: 1px solid rgba(212, 175, 55, 0.3);
+          border-radius: 20px;
+        "
+      >
+        <p style="font-size: 26px; margin: 0 0 12px">La energía del Universo</p>
+        <p style="font-size: 14px; line-height: 1.6; color: rgba(244, 239, 224, 0.7)">
+          Esta aplicación calcula tu carta natal directamente en tu navegador, así que necesita
+          JavaScript activado. Actívalo y vuelve a cargar la página.
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

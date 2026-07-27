@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+coverage
+
+# El .env local solo contiene la URL de desarrollo. En GitHub Actions la
+# variable la define el workflow, así que no hace falta subirlo.
+.env.local
+.env.*.local
