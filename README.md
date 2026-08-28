@@ -6,64 +6,48 @@ ocurre en el navegador.
 
 ---
 
-## ⚠️ Antes de instalar: `node_modules` y Google Drive
+## Instalar
 
-Esta carpeta vive dentro de Google Drive en modo streaming, sincronizada
-entre tu Mac y tu Windows. `node_modules` son decenas de miles de archivos
-pequeños: si dejas que Drive los sincronice, vas a tener sincronización
-eterna, copias en conflicto y builds corruptos al cambiar de máquina.
-
-**El código fuente sí debe estar en Drive** (son unos pocos KB y quieres
-editarlo desde ambas máquinas). `node_modules` no.
-
-La solución es un enlace simbólico a un directorio local fuera de Drive.
-Hazlo **una vez en cada máquina**, antes del primer `npm install`.
-
-### Mac
+Este repositorio vive **fuera de Google Drive**, en `~/Sitio/carta-natal`
+(Mac), junto al del archivo. Así que instalar no tiene ningún misterio:
 
 ```bash
-mkdir -p ~/.node-cache/carta-natal/node_modules
-cd "$HOME/Library/CloudStorage/GoogleDrive-alejvz@gmail.com/My Drive/Claude AV/01_Proyectos/Activos/carta-natal/app"
-ln -s ~/.node-cache/carta-natal/node_modules node_modules
+cd ~/Sitio/carta-natal
 npm install
 ```
 
-> La carpeta se llama **`My Drive`** en este Mac, no `Mi unidad`: Google Drive
-> for Desktop la nombra según el idioma del sistema, y en Windows sí aparece
-> traducida. Si `cd` falla, comprueba el nombre real con
-> `ls "$HOME/Library/CloudStorage/GoogleDrive-alejvz@gmail.com/"`.
+### Por qué el repo no está en Drive
 
-### Windows (PowerShell **como administrador**)
+La carpeta del proyecto en Drive —`Claude AV/Publicados/carta-natal/`— guarda
+el prototipo `.dc.html`, la guía de despliegue y el `_proyecto.yml`. **El
+código no.** Y es deliberado.
 
-```powershell
-mkdir "$env:LOCALAPPDATA\node-cache\carta-natal\node_modules" -Force
-cd "G:\Mi unidad\Claude AV\01_Proyectos\Activos\carta-natal\app"
-New-Item -ItemType Junction -Path node_modules -Target "$env:LOCALAPPDATA\node-cache\carta-natal\node_modules"
-npm install
+Un `.git` son miles de archivos diminutos en cambio constante. Google Drive en
+modo streaming los hidrata a destiempo y fabrica copias en conflicto; en un
+`.md` eso es una molestia, pero en un `packfile` o en el `index` de Git deja el
+repositorio inconsistente. Es la misma razón por la que el archivo vive en
+`~/Sitio/archivo`.
+
+La copia de seguridad no la hace Drive: la hacen GitHub y el clon de cada
+máquina. Son tres copias, todas con el historial completo, que es más de lo que
+Drive ofrecía.
+
+### Trabajar en las dos máquinas
+
+Con Git no hace falta que Drive sincronice nada. `git pull` al empezar,
+`git push` al terminar. En Windows, clona donde prefieras fuera de `G:\`:
+
+```bash
+git clone git@github.com:Alex-Vazquez73/carta-natal.git
 ```
 
-> **La carpeta de destino tiene que llamarse `node_modules`.** No es capricho
-> de nomenclatura. Node y Vite resuelven los módulos por *realpath*: al
-> importar, siguen el enlace hasta la ruta física y desde ahí suben buscando
-> carpetas llamadas `node_modules`. Si el destino se llama `carta-natal`,
-> `vitest` arranca desde `~/.node-cache/carta-natal/vitest/` y sube hasta la
-> raíz del disco sin encontrar jamás a sus propios paquetes.
->
-> El síntoma no señala la causa: `Cannot find package '@vitest/utils'` con el
-> paquete presente en disco, y una veintena de errores de tipos en archivos
-> que están perfectamente. Ocurrió el 2026-08-27.
-
-> **Comprueba el enlace después de instalar.** `npm install` puede sustituir
-> el symlink por una carpeta real —pasó el 2026-08-27, dejando 131 MB dentro
-> de Drive—. Verifícalo con `ls -ld node_modules`: debe empezar por `l` y
-> mostrar la flecha. Si es un directorio de verdad, sácalo:
->
-> ```bash
-> mv node_modules ~/.node-cache/carta-natal/node_modules
-> ln -s ~/.node-cache/carta-natal/node_modules node_modules
-> ```
-
-`node_modules` y `dist` ya están en `.gitignore`, así que Git tampoco los verá.
+> **Nota histórica, por si te encuentras rastros.** Hasta el 2026-08-27 el
+> código vivía dentro de Drive y este README pedía un enlace simbólico de
+> `node_modules` a una carpeta local. Ese apaño ya no hace falta y se retiró.
+> Tenía además un fallo: el destino del enlace debía llamarse `node_modules`,
+> porque Node y Vite resuelven por *realpath* y suben desde la ruta física
+> buscando carpetas con ese nombre. Si no, `vitest` fallaba con
+> `Cannot find package '@vitest/utils'` teniendo el paquete en disco.
 
 ---
 
