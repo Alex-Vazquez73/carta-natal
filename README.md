@@ -22,9 +22,9 @@ Hazlo **una vez en cada máquina**, antes del primer `npm install`.
 ### Mac
 
 ```bash
-mkdir -p ~/.node-cache/carta-natal
+mkdir -p ~/.node-cache/carta-natal/node_modules
 cd "$HOME/Library/CloudStorage/GoogleDrive-alejvz@gmail.com/My Drive/Claude AV/01_Proyectos/Activos/carta-natal/app"
-ln -s ~/.node-cache/carta-natal node_modules
+ln -s ~/.node-cache/carta-natal/node_modules node_modules
 npm install
 ```
 
@@ -36,11 +36,32 @@ npm install
 ### Windows (PowerShell **como administrador**)
 
 ```powershell
-mkdir "$env:LOCALAPPDATA\node-cache\carta-natal" -Force
+mkdir "$env:LOCALAPPDATA\node-cache\carta-natal\node_modules" -Force
 cd "G:\Mi unidad\Claude AV\01_Proyectos\Activos\carta-natal\app"
-New-Item -ItemType Junction -Path node_modules -Target "$env:LOCALAPPDATA\node-cache\carta-natal"
+New-Item -ItemType Junction -Path node_modules -Target "$env:LOCALAPPDATA\node-cache\carta-natal\node_modules"
 npm install
 ```
+
+> **La carpeta de destino tiene que llamarse `node_modules`.** No es capricho
+> de nomenclatura. Node y Vite resuelven los módulos por *realpath*: al
+> importar, siguen el enlace hasta la ruta física y desde ahí suben buscando
+> carpetas llamadas `node_modules`. Si el destino se llama `carta-natal`,
+> `vitest` arranca desde `~/.node-cache/carta-natal/vitest/` y sube hasta la
+> raíz del disco sin encontrar jamás a sus propios paquetes.
+>
+> El síntoma no señala la causa: `Cannot find package '@vitest/utils'` con el
+> paquete presente en disco, y una veintena de errores de tipos en archivos
+> que están perfectamente. Ocurrió el 2026-08-27.
+
+> **Comprueba el enlace después de instalar.** `npm install` puede sustituir
+> el symlink por una carpeta real —pasó el 2026-08-27, dejando 131 MB dentro
+> de Drive—. Verifícalo con `ls -ld node_modules`: debe empezar por `l` y
+> mostrar la flecha. Si es un directorio de verdad, sácalo:
+>
+> ```bash
+> mv node_modules ~/.node-cache/carta-natal/node_modules
+> ln -s ~/.node-cache/carta-natal/node_modules node_modules
+> ```
 
 `node_modules` y `dist` ya están en `.gitignore`, así que Git tampoco los verá.
 

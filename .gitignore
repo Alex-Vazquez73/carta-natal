@@ -10,3 +10,7 @@ coverage
 # variable la define el workflow, así que no hace falta subirlo.
 .env.local
 .env.*.local
+
+# Caché incremental de `tsc -b`. Se regenera en cada `npm run typecheck`
+# y cambia en cada máquina: no aporta nada al historial.
+tsconfig.tsbuildinfo
