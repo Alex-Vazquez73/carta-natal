@@ -39,6 +39,10 @@
       content="Naciste bajo un cielo que no se repetirá jamás. Aquí aprendes a leerlo."
     />
     <meta name="twitter:image" content="%VITE_SITE_URL%og-image.png" />
+    <!-- El buzón del archivo (comentarios.js) con los colores de la app (tokens.ts) -->
+    <style>
+      #av-buzon{--surface:#140e29;--ink:#f4efe0;--ink-soft:rgba(244,239,224,.66);--rule:rgba(212,175,55,.3);--lamp:#d4af37;--lamp-glow:rgba(212,175,55,.14);--ground:rgba(10,7,22,.6)}
+    </style>
   </head>
   <body>
     <div id="root"></div>
@@ -69,5 +73,12 @@
     </noscript>
 
     <script type="module" src="/src/main.tsx"></script>
+
+    <!--
+      El buzón del archivo («¿Te sirvió?»: me gusta y comentarios). Este sí va
+      con ruta absoluta: vive en la raíz del dominio (alex-vazquez73.github.io/
+      comentarios.js), no en el repo. Vite lo deja tal cual porque no es módulo.
+    -->
+    <script src="/comentarios.js" data-pieza="carta-natal" data-modo="app" defer></script>
   </body>
 </html>
